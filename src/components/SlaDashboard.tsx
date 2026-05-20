@@ -11,13 +11,14 @@ import { Activity, Clock, AlertTriangle, CheckCircle2, RefreshCw } from 'lucide-
 import { SlaVisualizer } from '@/components/SlaVisualizer';
 import { cn } from '@/lib/utils';
 
-type Period = 'daily' | 'weekly' | 'monthly' | 'quarterly';
+type Period = 'daily' | 'weekly' | 'monthly' | 'quarterly' | 'yearly';
 
 const PERIOD_MINUTES: Record<Period, number> = {
   daily: 1440,
   weekly: 10080,
   monthly: 43800, // Average month (30.4 days)
   quarterly: 131400, // Average quarter
+  yearly: 525600, // Standard year (365 days)
 };
 
 export default function SlaDashboard() {
@@ -100,11 +101,12 @@ export default function SlaDashboard() {
             <div className="space-y-3">
               <Label className="text-muted-foreground font-medium">Calculation Period</Label>
               <Tabs value={period} onValueChange={(v) => setPeriod(v as Period)} className="w-full">
-                <TabsList className="grid grid-cols-4 w-full h-11 bg-muted/30">
-                  <TabsTrigger value="daily" className="text-xs uppercase tracking-tighter">Daily</TabsTrigger>
-                  <TabsTrigger value="weekly" className="text-xs uppercase tracking-tighter">Weekly</TabsTrigger>
-                  <TabsTrigger value="monthly" className="text-xs uppercase tracking-tighter">Monthly</TabsTrigger>
-                  <TabsTrigger value="quarterly" className="text-xs uppercase tracking-tighter">Quarterly</TabsTrigger>
+                <TabsList className="grid grid-cols-5 w-full h-11 bg-muted/30">
+                  <TabsTrigger value="daily" className="text-[10px] uppercase tracking-tighter">Daily</TabsTrigger>
+                  <TabsTrigger value="weekly" className="text-[10px] uppercase tracking-tighter">Weekly</TabsTrigger>
+                  <TabsTrigger value="monthly" className="text-[10px] uppercase tracking-tighter">Monthly</TabsTrigger>
+                  <TabsTrigger value="quarterly" className="text-[10px] uppercase tracking-tighter">Quarterly</TabsTrigger>
+                  <TabsTrigger value="yearly" className="text-[10px] uppercase tracking-tighter">Yearly</TabsTrigger>
                 </TabsList>
               </Tabs>
             </div>
