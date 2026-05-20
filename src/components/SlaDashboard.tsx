@@ -23,11 +23,12 @@ const PERIOD_MINUTES: Record<Period, number> = {
 export default function SlaDashboard() {
   const [targetSla, setTargetSla] = React.useState(99.9);
   const [period, setPeriod] = React.useState<Period>('monthly');
+  const [downtimeHours, setDowntimeHours] = React.useState(0);
   const [downtimeMins, setDowntimeMins] = React.useState(0);
   const [downtimeSecs, setDowntimeSecs] = React.useState(0);
 
   const totalMinutes = PERIOD_MINUTES[period];
-  const actualDowntimeTotalMins = downtimeMins + (downtimeSecs / 60);
+  const actualDowntimeTotalMins = (downtimeHours * 60) + downtimeMins + (downtimeSecs / 60);
   const achievedUptimeMinutes = Math.max(0, totalMinutes - actualDowntimeTotalMins);
   const achievedSla = (achievedUptimeMinutes / totalMinutes) * 100;
   
@@ -94,7 +95,17 @@ export default function SlaDashboard() {
 
             <div className="space-y-4">
               <Label className="text-muted-foreground font-medium">Recorded Downtime</Label>
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-3 gap-3">
+                <div className="space-y-2">
+                  <span className="text-[10px] text-muted-foreground font-mono uppercase">Hours</span>
+                  <Input
+                    type="number"
+                    value={downtimeHours}
+                    onChange={(e) => setDowntimeHours(Number(e.target.value))}
+                    className="bg-muted/30 border-primary/10 focus:border-primary/50 text-xl font-headline font-semibold h-12"
+                    placeholder="0"
+                  />
+                </div>
                 <div className="space-y-2">
                   <span className="text-[10px] text-muted-foreground font-mono uppercase">Minutes</span>
                   <Input
