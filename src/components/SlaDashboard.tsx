@@ -9,7 +9,6 @@ import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
 import { Activity, Clock, AlertTriangle, CheckCircle2, RefreshCw } from 'lucide-react';
 import { SlaVisualizer } from '@/components/SlaVisualizer';
-import { AiRemediation } from '@/components/AiRemediation';
 import { cn } from '@/lib/utils';
 
 type Period = 'daily' | 'weekly' | 'monthly' | 'quarterly';
@@ -120,19 +119,6 @@ export default function SlaDashboard() {
             </div>
           </CardContent>
         </Card>
-
-        {/* AI Remediation Section */}
-        {!isPassing && (
-          <AiRemediation 
-            input={{
-              currentSLA: achievedSla,
-              targetSLA: targetSla,
-              period: period,
-              downtimeAllowanceMinutes: allowedDowntimeMins,
-              achievedUptimeMinutes: achievedUptimeMinutes
-            }}
-          />
-        )}
       </div>
 
       {/* Right Column: Visualizer & Metrics */}
