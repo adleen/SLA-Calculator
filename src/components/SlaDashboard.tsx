@@ -35,6 +35,13 @@ export default function SlaDashboard() {
   const allowedDowntimeMins = (totalMinutes * (100 - targetSla)) / 100;
   const isPassing = achievedSla >= targetSla;
 
+  const handleTargetSlaChange = (val: string) => {
+    const num = parseFloat(val);
+    if (!isNaN(num) && num >= 0 && num <= 100) {
+      setTargetSla(num);
+    }
+  };
+
   const formatDuration = (totalMins: number) => {
     const days = Math.floor(totalMins / 1440);
     const hours = Math.floor((totalMins % 1440) / 60);
@@ -62,9 +69,18 @@ export default function SlaDashboard() {
           </CardHeader>
           <CardContent className="pt-6 space-y-8">
             <div className="space-y-4">
-              <div className="flex justify-between items-center">
-                <Label className="text-muted-foreground font-medium">Target SLA Percentage</Label>
-                <span className="text-2xl font-headline font-bold text-primary">{targetSla.toFixed(3)}%</span>
+              <div className="flex justify-between items-center gap-4">
+                <Label className="text-muted-foreground font-medium whitespace-nowrap">Target SLA %</Label>
+                <div className="relative flex-1 max-w-[140px]">
+                  <Input
+                    type="number"
+                    value={targetSla}
+                    step="0.001"
+                    onChange={(e) => handleTargetSlaChange(e.target.value)}
+                    className="bg-muted/30 border-primary/10 focus:border-primary/50 text-right font-headline font-bold text-primary text-lg h-10 pr-8"
+                  />
+                  <span className="absolute right-3 top-1/2 -translate-y-1/2 text-primary font-bold">%</span>
+                </div>
               </div>
               <Slider
                 value={[targetSla]}
