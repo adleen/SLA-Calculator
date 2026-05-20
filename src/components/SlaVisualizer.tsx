@@ -67,7 +67,7 @@ export function SlaVisualizer({ achieved, target, isPassing }: SlaVisualizerProp
               "px-2 py-1 rounded text-[10px] font-bold border shadow-xl",
               isPassing ? "bg-primary/20 border-primary text-primary" : "bg-destructive/20 border-destructive text-destructive"
             )}>
-              {achieved.toFixed(3)}%
+              {achieved.toFixed(2)}%
             </div>
          </div>
       </div>

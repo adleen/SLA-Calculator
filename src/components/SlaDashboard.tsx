@@ -172,7 +172,7 @@ export default function SlaDashboard() {
                 "text-5xl font-headline font-bold mb-2 tabular-nums",
                 isPassing ? "text-emerald-500" : "text-destructive"
               )}>
-                {achievedSla.toFixed(4)}%
+                {achievedSla.toFixed(2)}%
               </div>
               <Badge variant={isPassing ? "secondary" : "destructive"} className="uppercase font-bold tracking-widest text-[10px] h-6 px-3">
                 {isPassing ? "Compliance Passed" : "Compliance Failed"}
