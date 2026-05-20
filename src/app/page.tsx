@@ -24,47 +24,41 @@ export default function Home() {
       </div>
 
       <footer className="mt-20 pt-12 border-t border-border/40 max-w-7xl mx-auto w-full">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-12 pb-12">
-          <div className="col-span-1 md:col-span-2 space-y-4">
-            <div className="flex items-center gap-2 text-primary font-headline font-bold text-2xl">
-              <Shield className="w-6 h-6" />
+        <div className="flex flex-col md:flex-row justify-between gap-8 pb-12">
+          <div className="space-y-4">
+            <div className="flex items-center gap-2 text-primary font-headline font-bold text-xl">
+              <Shield className="w-5 h-5" />
               SLA Calculator
             </div>
-            <p className="text-muted-foreground text-sm max-w-sm leading-relaxed">
-              Precision availability modeling for modern site reliability engineers. 
-              Designed to help teams visualize uptime targets and manage error budgets 
-              with mathematical accuracy.
+            <p className="text-muted-foreground text-sm max-w-xs">
+              Precision availability modeling for modern site reliability engineers.
             </p>
           </div>
           
-          <div className="space-y-4">
-            <h4 className="text-xs font-bold uppercase tracking-[0.2em] text-foreground/80">Resources</h4>
-            <ul className="space-y-3 text-sm text-muted-foreground">
-              <li>
-                <a href="#" className="hover:text-primary transition-colors flex items-center gap-2">
-                  <FileText className="w-4 h-4" /> 
-                  Reliability Guide
-                </a>
-              </li>
-              <li>
-                <a href="#" className="hover:text-primary transition-colors flex items-center gap-2">
-                  <ExternalLink className="w-4 h-4" /> 
-                  SRE Best Practices
-                </a>
-              </li>
-            </ul>
-          </div>
+          <div className="flex gap-12">
+            <div className="space-y-4">
+              <h4 className="text-[10px] font-bold uppercase tracking-[0.2em] text-foreground/60">Documentation</h4>
+              <ul className="space-y-2 text-sm text-muted-foreground">
+                <li>
+                  <a href="#" className="hover:text-primary transition-colors flex items-center gap-2">
+                    <FileText className="w-3.5 h-3.5" /> 
+                    SRE Guide
+                  </a>
+                </li>
+              </ul>
+            </div>
 
-          <div className="space-y-4">
-            <h4 className="text-xs font-bold uppercase tracking-[0.2em] text-foreground/80">Repository</h4>
-            <ul className="space-y-3 text-sm text-muted-foreground">
-              <li>
-                <a href="#" className="hover:text-primary transition-colors flex items-center gap-2">
-                  <Github className="w-4 h-4" /> 
-                  Source Code
-                </a>
-              </li>
-            </ul>
+            <div className="space-y-4">
+              <h4 className="text-[10px] font-bold uppercase tracking-[0.2em] text-foreground/60">Connect</h4>
+              <ul className="space-y-2 text-sm text-muted-foreground">
+                <li>
+                  <a href="#" className="hover:text-primary transition-colors flex items-center gap-2">
+                    <Github className="w-3.5 h-3.5" /> 
+                    Source
+                  </a>
+                </li>
+              </ul>
+            </div>
           </div>
         </div>
         
