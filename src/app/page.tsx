@@ -10,12 +10,12 @@ export default function Home() {
               SLA Calculator
             </h1>
             <p className="text-muted-foreground text-lg">
-              Precision infrastructure reliability modeling.
+              Advanced availability metrics and reliability modeling.
             </p>
           </div>
           <div className="flex items-center gap-2 px-3 py-1 bg-primary/10 rounded-full border border-primary/20">
             <div className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-            <span className="text-xs font-medium text-primary uppercase tracking-wider">Live System Monitoring</span>
+            <span className="text-xs font-medium text-primary uppercase tracking-wider">Engineering Excellence</span>
           </div>
         </header>
 
