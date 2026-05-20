@@ -1,5 +1,5 @@
 import SlaDashboard from '@/components/SlaDashboard';
-import { Github, FileText, ExternalLink, Shield } from 'lucide-react';
+import { Shield } from 'lucide-react';
 
 export default function Home() {
   return (
@@ -24,42 +24,11 @@ export default function Home() {
       </div>
 
       <footer className="mt-20 pt-12 border-t border-border/40 max-w-7xl mx-auto w-full">
-        <div className="flex flex-col md:flex-row justify-between gap-8 pb-12">
-          <div className="space-y-4">
-            <div className="flex items-center gap-2 text-primary font-headline font-bold text-xl">
-              <Shield className="w-5 h-5" />
-              SLA Calculator
-            </div>
-            <p className="text-muted-foreground text-sm max-w-xs">
-              Precision availability modeling for modern site reliability engineers.
-            </p>
-          </div>
-          
-          <div className="flex gap-12">
-            <div className="space-y-4">
-              <h4 className="text-[10px] font-bold uppercase tracking-[0.2em] text-foreground/60">Documentation</h4>
-              <ul className="space-y-2 text-sm text-muted-foreground">
-                <li>
-                  <a href="#" className="hover:text-primary transition-colors flex items-center gap-2">
-                    <FileText className="w-3.5 h-3.5" /> 
-                    SRE Guide
-                  </a>
-                </li>
-              </ul>
-            </div>
-
-            <div className="space-y-4">
-              <h4 className="text-[10px] font-bold uppercase tracking-[0.2em] text-foreground/60">Connect</h4>
-              <ul className="space-y-2 text-sm text-muted-foreground">
-                <li>
-                  <a href="#" className="hover:text-primary transition-colors flex items-center gap-2">
-                    <Github className="w-3.5 h-3.5" /> 
-                    Source
-                  </a>
-                </li>
-              </ul>
-            </div>
-          </div>
+        <div className="pb-12 flex items-center gap-2">
+          <Shield className="w-4 h-4 text-primary/60" />
+          <p className="text-muted-foreground text-sm font-headline font-medium tracking-wide">
+            SLA Calculator by adleen
+          </p>
         </div>
         
         <div className="border-t border-border/20 py-8 flex flex-col md:flex-row justify-between items-center gap-6 text-xs text-muted-foreground font-mono uppercase tracking-widest">
