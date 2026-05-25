@@ -24,19 +24,8 @@ export default function Home() {
       </div>
 
       <footer className="mt-20 pt-12 border-t border-border/40 max-w-7xl mx-auto w-full">
-        <div className="pb-12 flex items-center gap-2">
-          <Shield className="w-4 h-4 text-primary/60" />
-          <p className="text-muted-foreground text-sm font-headline font-medium tracking-wide">
-            SLA Calculator by adleen
-          </p>
-        </div>
-        
         <div className="border-t border-border/20 py-8 flex flex-col md:flex-row justify-between items-center gap-6 text-xs text-muted-foreground font-mono uppercase tracking-widest">
-          <p>© 2025 Infrastructure Analytics. Version 1.4.0-stable</p>
-          <div className="flex gap-8">
-            <a href="#" className="hover:text-foreground transition-colors">Privacy protocol</a>
-            <a href="#" className="hover:text-foreground transition-colors">Terms of service</a>
-          </div>
+          <p>© 2026 SLA Calculator by adleen.</p>
         </div>
       </footer>
     </main>
